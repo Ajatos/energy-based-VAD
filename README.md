@@ -18,9 +18,11 @@ It receives WAV type audio data and binarizes speech segments and silence segmen
 6. Calculate the L2 norm of each frame and their average.
 7. Binarize each frame: 1 if its L2 norm is above the average, 0 otherwise.
 8. Fill short voids and remove short speech.
-9. Plot the result with Matplotlib.
+9. If graph=1, plot the result with Matplotlib
 
 ## Getting Started
+Download `energy_based_VAD.py` and put it in the same folder as your code.
+
 ### Requirements
 - Python 3
 - NumPy, SciPy, Matplotlib
@@ -30,18 +32,21 @@ pip install numpy scipy matplotlib
 ```
 
 ### Usage
-1. Change "example.wav" in line 4 to your file name.
-2.  The file type has to be WAV.
-3. The file has to be in the same folder as the script.
-4. The file has to be mono.
-```bash
-python energy-based-VAD.py
+1. Pass your WAV file name to e_vad()
+2. The file type has to be WAV.
+3. The file has to be mono.
+4. If you want to see the graph, add graph=1. Otherwise, you can leave it out.
+```python
+from energy_based_VAD import e_vad
+result = e_vad("example.wav", graph=1)
 ```
+`result` is an array of 0s and 1s. 1 means speech was detected, 0 means silence. Each number covers 0.02 seconds.
 
 ## Limitations
 1. It can't find the best threshold, so it deletes small sounds or most sounds(if very big sound is).
 2. It needs the whole file
 3. It has to wait for future frames 
+4. It detects loud sounds, not speech itself, so clapping or music can also be marked as 1
 
 ## Next Steps
 - learning-based VAD
