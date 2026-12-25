@@ -21,15 +21,15 @@ It receives WAV type audio data and binarizes speech segments and silence segmen
 9. If graph=1, plot the result with Matplotlib
 
 ## Getting Started
-Download `energy_based_VAD.py` and put it in the same folder as your code.
-
 ### Requirements
-- Python 3
-- NumPy, SciPy, Matplotlib
+- Python 3.9+
+- Git
 
+### Installation
 ```bash
-pip install numpy scipy matplotlib
+pip install git+https://github.com/Ajatos/energy-based-VAD
 ```
+NumPy, SciPy, and Matplotlib are installed automatically.
 
 ### Usage
 1. Pass your WAV file name to e_vad()
